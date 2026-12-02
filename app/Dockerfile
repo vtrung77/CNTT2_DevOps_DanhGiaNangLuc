@@ -12,12 +12,14 @@ RUN ./gradlew bootJar --no-daemon
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-# Tạo user thường không phải root
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 COPY --from=build /workspace/build/libs/shoplite.jar app.jar
 RUN chown -R appuser:appgroup /app
 USER appuser
+
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
 
 EXPOSE 8080
 
